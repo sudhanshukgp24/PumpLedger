@@ -1,0 +1,17 @@
+[Unit]
+Description=PumpLedger uptime, backup freshness and disk monitoring
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pumpledger
+Group=pumpledger
+WorkingDirectory=/opt/pumpledger/current
+EnvironmentFile=/etc/pumpledger/production.env
+ExecStart=/opt/pumpledger/current/deploy/ec2/monitor.sh
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

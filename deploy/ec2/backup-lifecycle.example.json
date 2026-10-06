@@ -1,0 +1,12 @@
+{
+  "Rules": [
+    {
+      "ID": "PumpLedgerBackups",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "pumpledger/" },
+      "Expiration": { "Days": 30 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 7 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+    }
+  ]
+}

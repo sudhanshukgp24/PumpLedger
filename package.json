@@ -1,0 +1,62 @@
+{
+  "name": "pump-ledger",
+  "version": "0.3.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "demo": "tsx scripts/demo.ts",
+    "sample:data": "tsx scripts/sample-data.ts",
+    "test:sample-browser": "tsx scripts/sample-browser-smoke.ts",
+    "test:browser": "tsx scripts/browser-smoke.ts",
+    "test:batch": "tsx scripts/batch-reading-smoke.ts",
+    "backup": "tsx scripts/backup.ts",
+    "dev:lan": "PUMP_BUILD_DIR=.next-lan next dev --hostname 0.0.0.0 --port 3002",
+    "android:build": "node scripts/android-build.mjs",
+    "android:install": "node scripts/android-build.mjs --install",
+    "test:android": "tsx scripts/android-smoke.ts",
+    "test:visual": "tsx scripts/visual-smoke.ts",
+    "test:interaction": "tsx scripts/interaction-smoke.ts",
+    "test:interaction:snapshot": "tsx scripts/interaction-snapshot.ts",
+    "test:approvals": "tsx scripts/approvals-smoke.ts",
+    "production:package": "node scripts/package-production.mjs",
+    "production:build": "node scripts/build-production.mjs",
+    "production:deploy": "node scripts/deploy-ec2.mjs",
+    "production:init": "tsx scripts/provision-pilot.ts",
+    "production:serve": "node scripts/serve-production.mjs",
+    "production:check": "node scripts/check-production.mjs",
+    "backup:check": "node scripts/check-backup.mjs",
+    "android:release": "node scripts/android-build.mjs --release",
+    "android:production": "node scripts/android-production-release.mjs",
+    "test:production": "tsx scripts/production-smoke.ts",
+    "test:ios": "tsx scripts/production-smoke.ts --ios",
+    "test:ios:live": "tsx scripts/live-ios-smoke.ts",
+    "test:android-release": "node scripts/android-release-smoke.mjs",
+    "test:android-production-install": "tsx scripts/android-production-install-smoke.ts",
+    "production:deploy:ssm": "node scripts/deploy-ssm.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.52.0",
+    "next": "16.3.8",
+    "qrcode": "1.5.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.4",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.9.9",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "type": "module"
+}

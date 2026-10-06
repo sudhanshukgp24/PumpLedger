@@ -1,0 +1,119 @@
+.ios-install-page {
+  width: min(100%, 600px);
+  margin: 0 auto;
+  padding: 36px 20px;
+}
+.login-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+.login-links a {
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+.ios-install-page .brand {
+  margin-bottom: 24px;
+}
+.ios-install-page .brand img {
+  border-radius: 12px;
+}
+.ios-install-card {
+  background: #fff;
+  padding: 28px;
+  border: 1px solid #dce4ef;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px #14417d0d;
+}
+.ios-install-card h1 {
+  font-size: 28px;
+}
+.ios-install-steps {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0;
+}
+.ios-install-steps li {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+}
+.ios-install-steps li + li {
+  border-top: 1px solid #e8edf4;
+}
+.ios-step-number {
+  flex: 0 0 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf2ff;
+  color: #14417d;
+  font-weight: 700;
+}
+.ios-install-steps h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+  margin: 4px 0 6px;
+}
+.ios-install-steps p {
+  margin: 0;
+  color: #5c6b81;
+  font-size: 14px;
+}
+.ios-install-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.ios-install-actions .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.ios-install-note {
+  color: #5c6b81;
+  font-size: 12px;
+  margin: 20px 0 0;
+}
+@media (max-width: 1024px) {
+  /* Keep Safari text-entry focus at the existing page scale. Zoom remains enabled. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+    min-width: 0;
+  }
+}
+@media (max-width: 700px) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .login-form {
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+  .app .capture-dialog-header {
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+  .app .capture-dialog .wizard-actions {
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .ios-install-page {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .ios-install-card {
+    padding: 22px 18px;
+  }
+}

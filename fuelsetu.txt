@@ -1,0 +1,56 @@
+🚀 FuelSetu – Smart Petrol Pump Management System
+
+FuelSetu is an all-in-one solution designed to simplify and digitize petrol pump operations. From daily shift management to advanced analytics, FuelSetu helps fuel station owners run their business efficiently and make better decisions.
+
+🔹 Core Features
+
+📊 Real-Time Dashboard
+Get a complete overview of your petrol pump with live insights into sales, stock levels, collections, and performance — all in one place.
+
+⛽ Shift Management
+Easily manage daily shifts with detailed tracking of:
+- Fuel sales and volume
+- Operator activity
+- Cash and digital collections
+- Shift-wise summaries
+
+📦 Smart Stock Management
+Monitor fuel inventory in real-time:
+- Track petrol & diesel stock levels
+- Detect shortages and discrepancies
+- Maintain accurate stock records
+
+📈 Reports & Analytics
+Make data-driven decisions with powerful reports:
+- Daily, weekly, and monthly reports
+- Revenue and sales analysis
+- Performance trends and insights🏢 B2B Customer & Credit Management
+FuelSetu helps you manage your business customers efficiently:
+- Track credit accounts for fleets and businesses
+- Manage drivers and vehicles
+- Monitor outstanding balances
+- Set alerts for low credit limits
+- View transaction history and usage
+
+🎁 Consumer Loyalty Program
+Enhance customer engagement with a built-in loyalty system:
+- QR-based loyalty identification
+- Reward customers based on fuel purchases
+- Track visits, savings, and usage
+- Encourage repeat business and retention
+
+👨‍💼 Multi-Role Access
+Designed for all roles at your fuel station:
+- Admin (complete control & analytics)
+- Supervisor (monitor operations)
+- Operator (manage shifts easily)
+
+⚡ Why Choose FuelSetu?
+- Simple and easy-to-use interface
+- Real-time data and insights
+- Improves operational efficiency
+- Reduces errors and discrepancies
+Built for petrol pumps and fuel stations
+
+🔐 Important Note
+FuelSetu does not process any payments within the app. All transactions are handled directly at the fuel station.

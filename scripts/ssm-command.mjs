@@ -1,0 +1,18 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+process.umask(0o077);
+const directory = join(homedir(), '.config/pumpledger/deployment');
+const deployment = JSON.parse(readFileSync(join(directory, 'deployment.json'), 'utf8'));
+if (!process.argv[2]) throw new Error('Supply a reviewed local administration script.');
+const aws = args => execFileSync('aws', [...args, '--region', deployment.region, '--output', 'json'], { encoding: 'utf8' });
+const caller = JSON.parse(aws(['sts', 'get-caller-identity']));
+if (caller.Account !== deployment.account) throw new Error('Wrong AWS account.');
+const instance = JSON.parse(aws(['ec2', 'describe-instances', '--instance-ids', deployment.InstanceId])).Reservations[0].Instances[0];
+if (!instance.Tags.some(tag => tag.Key === 'Product' && tag.Value === 'PumpLedger') || instance.PublicIpAddress !== deployment.PublicIp) throw new Error('Dedicated host or IP does not match inventory.');
+const request = join(directory, `command-${randomBytes(6).toString('hex')}.json`);
+writeFileSync(request, JSON.stringify({ InstanceIds: [deployment.InstanceId], DocumentName: 'AWS-RunShellScript', TimeoutSeconds: 1800, Parameters: { commands: [readFileSync(resolve(process.argv[2]), 'utf8')], executionTimeout: ['1800'] } }), { mode: 0o600 });
+const command = JSON.parse(aws(['ssm', 'send-command', '--cli-input-json', `file://${request}`])).Command;
+console.log(JSON.stringify({ commandId: command.CommandId, instanceId: deployment.InstanceId, region: deployment.region }));

@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly PumpLedger backups
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=60
+Persistent=true
+Unit=pumpledger-backup.service
+
+[Install]
+WantedBy=timers.target

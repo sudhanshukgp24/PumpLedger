@@ -1,0 +1,19 @@
+[Unit]
+Description=Consistent PumpLedger backup to private S3 storage
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+TimeoutStartSec=10min
+User=pumpledger
+Group=pumpledger
+WorkingDirectory=/opt/pumpledger/current
+EnvironmentFile=/etc/pumpledger/production.env
+ExecStart=/opt/pumpledger/current/deploy/ec2/backup.sh
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/pumpledger

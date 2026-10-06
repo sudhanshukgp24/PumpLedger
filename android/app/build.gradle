@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+def productionUrl = System.getenv('PUMP_PUBLIC_URL') ?: ''
+def releaseStore = System.getenv('PUMP_ANDROID_KEYSTORE')
+android {
+ namespace 'com.pumpledger.app'
+ compileSdk 36
+ defaultConfig {
+  applicationId 'com.pumpledger.app'
+  minSdk 29
+  targetSdk 36
+  versionCode 6
+  versionName '0.3.3'
+  buildConfigField 'String', 'PUMP_SERVER_URL', '"' + productionUrl.replace('\\', '\\\\').replace('"', '\\"') + '"'
+  testInstrumentationRunner 'android.test.InstrumentationTestRunner'
+ }
+ buildFeatures { buildConfig true }
+ signingConfigs {
+  if (releaseStore) {
+   production {
+    storeFile file(releaseStore)
+    storePassword System.getenv('PUMP_ANDROID_STORE_PASSWORD')
+    keyAlias System.getenv('PUMP_ANDROID_KEY_ALIAS')
+    keyPassword System.getenv('PUMP_ANDROID_KEY_PASSWORD')
+   }
+  }
+ }
+ buildTypes {
+  debug { applicationIdSuffix '.local'; versionNameSuffix '-local' }
+  release {
+   minifyEnabled false
+   if (releaseStore) signingConfig signingConfigs.production
+  }
+ }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=PumpLedger monitoring every five minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=pumpledger-monitor.service
+
+[Install]
+WantedBy=timers.target
